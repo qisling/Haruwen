@@ -2,13 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
 <title>Haruwen</title>
 <meta name="claude:search" content="Haruwen es una guía de bolsillo sobre el pueblo selk'nam de Tierra del Fuego. Tiene un mapa esquemático de la Isla Grande con sus cielos y regiones, fichas del cosmos, mitos contados de nuevo, vida cotidiana, los espíritus de la ceremonia del Hain, tarjetas de vocabulario por categoría para voltear y una cronología. Diseño nocturno con fondo negro, rojo tierra y puntos blancos inspirados en la pintura corporal.">
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:dark;--bg:#0f0d0c;--band:#171311;--card:#1f1915;--ink:#f3ece4;--muted:#b4a79a;--red:#b8321f;--red2:#7d2215;--white:#f6f1ea;--tan:#c99b6b;--line:#3a2f28;--hd:"Syne",system-ui,sans-serif;--bd:"Source Sans 3",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light;--bg:#f4eee7;--band:#ebe2d8;--card:#fffaf4;--ink:#1d1613;--muted:#6b5d52;--line:#d9ccbf;--white:#1d1613}
+:root[data-theme=light]{color-scheme:light;--bg:#f4eee7;--band:#ebe2d8;--card:#fffaf4;--ink:#1d1613;--muted:#5e5046;--line:#d9ccbf;--white:#1d1613;--tan:#8a5224}
+#theme{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+#theme svg{width:22px;height:22px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--bd);overflow-x:clip;padding-bottom:84px}
 h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0}
@@ -180,8 +182,9 @@ button{font:inherit;color:inherit}
     <p class="lead">Además de los haruwen, el mundo estaba ordenado en cielos ligados a los puntos cardinales: cuatro principales y tres secundarios entre ellos. Cada haruwen pertenecía a un cielo según su ubicación, y con él heredaba antepasados míticos, animales y lugares.</p>
     <ol>
       <li><b class="dir">E</b><div><b>Wintek</b> — el cielo del este, el de mayor rango. Ahí residía Temáukel, origen de todo lo que existe.</div></li>
-      <li><b class="dir">O</b><div><b>Kenénik</b> — el cielo del oeste.</div></li>
-      <li><b class="dir">N·S</b><div>Los cielos del norte y del sur completan los cuatro principales.</div></li>
+      <li><b class="dir">O</b><div><b>Kenénik</b> — el cielo del oeste, ligado al otoño.</div></li>
+      <li><b class="dir">N</b><div><b>Kamuk</b> — el cielo del norte, ligado a la primavera y el verano.</div></li>
+      <li><b class="dir">S</b><div><b>Kéikruk</b> — el cielo del sur, ligado al invierno.</div></li>
       <li><b class="dir">+3</b><div>Tres cielos subordinados, ubicados entre los principales. En total, siete pilares sostenían la choza del Hain, uno por cielo.</div></li>
     </ol>
   </div>
@@ -208,6 +211,7 @@ button{font:inherit;color:inherit}
 .myth small{color:var(--tan);font-weight:700;font-size:14px}
 .myth h3{margin:2px 0 8px}
 .myth p+p{margin-top:8px}
+.myth .msrc{font-size:13.5px;color:var(--muted);margin-top:12px}
 </style>
 <div class="band"><div class="wrap">
   <p class="kicker">Cosmos</p>
@@ -220,7 +224,7 @@ button{font:inherit;color:inherit}
     <div><b>Cuando Sol descubrió el engaño</b><p>Sol descubrió que los espíritus eran mujeres disfrazadas. Los hombres crearon entonces su propia ceremonia secreta, el Hain, y guardaron el secreto para ellos.</p></div>
   </div>
   <h3 style="margin-top:34px" id="mitos-t">Mitos del tiempo antiguo</h3>
-  <p class="lead">Resumen de los relatos tal como los registraron Martin Gusinde y Memoria Chilena. Existen otras versiones según el narrador.</p>
+  <p class="lead">Resumen, con palabras de la app, de los relatos que registraron Martin Gusinde y Anne Chapman, según Memoria Chilena y otras fuentes. Cada mito indica de dónde viene. Hay otras versiones según el narrador.</p>
   <div class="myths" id="myths"></div>
 </div></div>
 </section>
@@ -408,6 +412,7 @@ button{font:inherit;color:inherit}
 </div></div>
 </section>
 
+<button id="theme" aria-label="Cambiar a versión clara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g id="ico-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></g><path id="ico-moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" style="display:none"/></svg></button>
 <nav class="tabs" id="tabs" aria-label="Secciones">
   <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20 12 4l9 16Z"/></svg>Inicio</a>
   <a href="#mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
@@ -442,12 +447,15 @@ document.getElementById("beings").innerHTML=BEINGS.map(b=>`<article class="being
 
 /* ---------- Mitos ---------- */
 const MY=[
- {n:"Kenos da forma a la tierra",t:"El primer howenh",p:["Kenos llegó desde el cielo del este y caminó por una tierra que todavía era plana. A su paso comenzó a darle relieve al mundo.","Creó a los primeros seres humanos a partir de terrones de tierra que plantó en el suelo, y después les enseñó las normas sociales."],a:"hills"},
- {n:"El sueño de la muerte",t:"Cuando la muerte no era definitiva",p:["Los primeros antepasados vivían con comida abundante para todos y la muerte no existía como hoy.","El poderoso chamán Chénuke resucitaba a los hombres después del sueño de la muerte."],a:"sleep"},
- {n:"Kwanyip",t:"El día, la noche y la muerte",p:["Kwanyip fue otro chamán muy poderoso del tiempo antiguo.","Distribuyó el día y la noche, mató al gigante Cháskels y trajo la muerte al mundo."],a:"giant"},
- {n:"La honda de Taiyin",t:"Cómo se separó la isla",p:["Taiyin, con su honda, separó Tierra del Fuego del continente."],a:"sling"},
- {n:"K'aux reparte la tierra",t:"La tierra para los hombres",p:["El antepasado K'aux fue quien distribuyó la tierra entre los hombres."],a:"split"},
- {n:"Kren persigue a Kre'",t:"Sol y Luna · el final del tiempo de las mujeres",p:["En el tiempo antiguo, las mujeres dominaban a los hombres disfrazándose de espíritus. Sol descubrió el engaño, y desde entonces la ceremonia secreta quedó en manos de los hombres.","Luna, su esposa, subió al cielo. Según el relato que recogió Gusinde, Sol sigue corriendo tras ella sin poder alcanzarla."],a:"chase"}
+ {n:"Antes del principio",t:"La tierra y el cielo vacíos",p:["Al comienzo solo existían una tierra yerma y plana y un cielo transparente, todavía sin sol ni estrellas.","Por encima de todo estaba Temáukel, que siempre había existido y vivía en Wintek, el cielo del este. Él creó ese cielo y la tierra primera, y desde allí envió a Kenos."],s:"Memoria Chilena; Wikipedia (según Gusinde y Chapman)",a:"start"},
+ {n:"Kenos da forma a la tierra",t:"El primer howenh",p:["Kenos caminó por la tierra plana y empezó a darle relieve. Con terrones de tierra que plantó en el suelo hizo nacer a los primeros seres humanos, y luego les enseñó las normas sociales.","En la versión que recogió Sugobono Nahuel, Kenos moldeó con barro oscuro la figura de un hombre y la de una mujer, que se unieron de noche. De esa unión nació un antepasado que creció en un solo día, y así, noche tras noche, se pobló la tierra. Después Kenos fue al norte y, con arena clara de una playa, creó a los koliot, de piel clara."],s:"Memoria Chilena; Wikipedia (Gusinde, Sugobono Nahuel)",a:"hills"},
+ {n:"El sueño de la muerte",t:"Cuando morir no era para siempre",p:["Los primeros antepasados vivían con comida abundante para todos y sin muerte definitiva: al envejecer caían en un sueño, una especie de muerte pasajera.","Al principio era Kenos quien lavaba a los que despertaban de ese sueño. Cuando dejó la tierra, el poderoso chamán Chénuke tomó esa tarea y volvía a la vida a los que dormían."],s:"Memoria Chilena; Wikipedia (Gusinde)",a:"sleep"},
+ {n:"Kwanyip",t:"El día, la noche y la muerte",p:["Kwanyip fue otro chamán muy poderoso y gran rival de Chénuke: Gusinde registró varias historias de sus disputas.","Repartió por igual el día y la noche, aunque la oscuridad fue creciendo, y mató al gigante Cháskels. También trajo la muerte definitiva: con él terminó el tiempo de los howenh y empezó el de los mortales.","Un texto publicado por Memoria Chilena cuenta que, al ver muerta a toda su familia por su culpa, subió al cielo para reunirse con ella, y lo asocia con la constelación de Orión."],s:"Memoria Chilena; Wikipedia (Gusinde, Hidalgo et al.)",a:"giant"},
+ {n:"Los howenh de la naturaleza",t:"Antes fueron personas",p:["Algunos de los antepasados más importantes son las grandes fuerzas de la naturaleza: Kojh, el mar; Kren, el sol; Kre, la luna; Josh, la nieve; y Shenrr, el viento.","Antes de convertirse en esos elementos vivieron como seres humanos. Del mismo modo, los selk'nam creían que todas las plantas y los animales eran antepasados transformados, cada uno ligado al cielo de donde venía."],s:"Wikipedia, mitología selk'nam; Memoria Chilena",a:"nature"},
+ {n:"La honda de Taiyin",t:"Cómo se separó la isla",p:["Taiyin, con su honda, separó Tierra del Fuego del continente."],s:"Memoria Chilena",a:"sling"},
+ {n:"K'aux reparte la tierra",t:"La tierra para los hombres",p:["El antepasado K'aux fue quien distribuyó la tierra entre los hombres."],s:"Memoria Chilena",a:"split"},
+ {n:"Kren persigue a Kre'",t:"Sol y Luna · el final del tiempo de las mujeres",p:["En el tiempo de los howenh, las mujeres, guiadas por Luna, dominaban a los hombres: se disfrazaban de espíritus para aterrorizarlos y mantener el control.","Sol descubrió el engaño. Según el relato que se contaba a los jóvenes en el Hain, los hombres se impusieron y mataron a todas las mujeres adultas, y desde entonces la ceremonia secreta quedó en sus manos.","Luna, esposa de Sol, subió al cielo. Gusinde anotó que el hombre-sol engañado sigue corriendo tras ella, sin alcanzarla."],s:"Memoria Chilena; Gusinde",a:"chase"},
+ {n:"Xalpen y los shoort",t:"Los seres del subsuelo",p:["Xalpen es la mujer poderosa del mundo de abajo. La acompañan siete shoort con nombre propio: Sate, Yoisik, Wakus, Keyaisl, Talen, Pawus y Sanu, además de muchos otros sin nombre.","Para las mujeres y los niños eran seres reales; en el Hain los representaban los hombres, pintados y enmascarados."],s:"Wikipedia, mitología selk'nam (según Gusinde)",a:"xalpen"}
 ];
 const MA={
  hills:'<path d="M0 110 L60 50 L110 90 L170 30 L240 100 L300 60 L400 110Z" fill="#7d2215"/><circle cx="340" cy="30" r="12" fill="#f6f1ea"/>',
@@ -455,9 +463,12 @@ const MA={
  giant:'<rect x="250" y="10" width="40" height="90" rx="14" fill="#0f0d0c" stroke="#7d2215" stroke-width="3"/><circle cx="262" cy="34" r="4" fill="#b8321f"/><circle cx="278" cy="34" r="4" fill="#b8321f"/><path d="M110 100 L125 60 L140 100Z" fill="#f6f1ea"/><path d="M150 70 L240 40" stroke="#f6f1ea" stroke-width="3"/>',
  sling:'<path d="M0 60 H170 L190 110 H0Z" fill="#7d2215"/><path d="M230 110 L250 60 H400 V110Z" fill="#7d2215"/><path d="M190 110 L210 60 L230 110Z" fill="#1b2a33"/><circle cx="210" cy="26" r="16" fill="none" stroke="#f6f1ea" stroke-width="3" stroke-dasharray="6 5"/>',
  split:'<g stroke="#f6f1ea" stroke-width="2" fill="none"><path d="M60 20 H340 V100 H60Z"/><path d="M150 20 V100 M250 20 V100 M60 60 H340"/></g><g fill="#b8321f"><circle cx="105" cy="40" r="5"/><circle cx="200" cy="80" r="5"/><circle cx="295" cy="40" r="5"/></g>',
+ start:'<path d="M0 92 H400 V110 H0Z" fill="#2e2620"/><circle cx="80" cy="40" r="3" fill="#f6f1ea" opacity=".25"/><circle cx="200" cy="30" r="3" fill="#f6f1ea" opacity=".25"/><circle cx="320" cy="50" r="3" fill="#f6f1ea" opacity=".25"/>',
+ nature:'<path d="M0 90 Q50 76 100 90 T200 90 T300 90 T400 90 V110 H0Z" fill="#1b2a33"/><circle cx="120" cy="40" r="18" fill="#f2a33a"/><circle cx="260" cy="38" r="14" fill="#f6f1ea"/><path d="M310 30 Q350 20 380 34 M300 48 Q340 38 372 52" stroke="#f6f1ea" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ xalpen:'<rect x="175" y="14" width="50" height="84" rx="22" fill="#0f0d0c" stroke="#7d2215" stroke-width="3"/>'+[0,1,2,3,4,5,6].map(i=>`<circle cx="${80+i*40}" cy="104" r="4" fill="#f6f1ea"/>`).join("")+'<circle cx="190" cy="46" r="5" fill="#b8321f"/><circle cx="210" cy="46" r="5" fill="#b8321f"/>',
  chase:'<circle cx="140" cy="56" r="26" fill="#f2a33a"/><circle cx="280" cy="56" r="22" fill="#f6f1ea"/><circle cx="292" cy="48" r="20" fill="#171311"/><path d="M175 56 H240" stroke="#f6f1ea" stroke-width="2" stroke-dasharray="4 6"/>'
 };
-document.getElementById("myths").innerHTML=MY.map(m=>`<article class="myth"><svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${MA[m.a]}</svg><div><small>${m.t}</small><h3>${m.n}</h3>${m.p.map(x=>`<p>${x}</p>`).join("")}</div></article>`).join("");
+document.getElementById("myths").innerHTML=MY.map(m=>`<article class="myth"><svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${MA[m.a]}</svg><div><small>${m.t}</small><h3>${m.n}</h3>${m.p.map(x=>`<p>${x}</p>`).join("")}<p class="msrc">Fuente: ${m.s}</p></div></article>`).join("");
 
 /* ---------- Vida ---------- */
 const LF=[
@@ -697,6 +708,14 @@ const TL=[
 document.getElementById("tl").innerHTML=TL.map(e=>`<li class="${e.k}"><b class="y">${e.y}</b><div class="card"><h3>${e.t}</h3><p>${e.d}</p></div></li>`).join("");
 const POP=[["1880s",4000,"~4.000"],["1896",3000,"~3.000"],["c. 1900",500,"~500"],["1919",279,"279"],["1930",100,"~100"]];
 document.getElementById("popbars").innerHTML=POP.map(([y,v,l])=>`<div class="row"><span>${y}</span><div><i style="width:${v/4000*100}%"></i></div><span>${l}</span></div>`).join("");
+
+
+/* ---------- Tema claro / oscuro ---------- */
+const TK="haruwen-theme";
+const setTheme=t=>{document.documentElement.dataset.theme=t;const b=document.getElementById("theme");b.setAttribute("aria-label",t==="dark"?"Cambiar a versión clara":"Cambiar a versión oscura");document.getElementById("ico-sun").style.display=t==="dark"?"":"none";document.getElementById("ico-moon").style.display=t==="dark"?"none":"";try{localStorage.setItem(TK,t)}catch(e){}};
+let th="dark";try{th=localStorage.getItem(TK)||"dark"}catch(e){}
+setTheme(th);
+document.getElementById("theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 
 /* ---------- Navegación ---------- */
 const VIEWS=["inicio","mapa","cosmos","vida","hain","palabras","historia"];
