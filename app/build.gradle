@@ -14,10 +14,22 @@ android {
         versionName '1.0'
     }
 
+    signingConfigs {
+        release {
+            def ks = System.getenv("KEYSTORE_PASSWORD")
+            if (ks) {
+                storeFile file("release.jks")
+                storePassword ks
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword ks
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig System.getenv("KEYSTORE_PASSWORD") ? signingConfigs.release : signingConfigs.debug
         }
     }
 
