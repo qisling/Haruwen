@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Haruwen</title>
+<meta name="claude:search" content="Haruwen es una guía de bolsillo sobre el pueblo selk'nam de Tierra del Fuego. Tiene un mapa esquemático de la Isla Grande con sus cielos y regiones, fichas del cosmos, mitos contados de nuevo, vida cotidiana, los espíritus de la ceremonia del Hain, tarjetas de vocabulario por categoría para voltear y una cronología. Diseño nocturno con fondo negro, rojo tierra y puntos blancos inspirados en la pintura corporal.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0f0d0c;--band:#171311;--card:#1f1915;--ink:#f3ece4;--muted:#b4a79a;--red:#b8321f;--red2:#7d2215;--white:#f6f1ea;--tan:#c99b6b;--line:#3a2f28;--hd:"Syne",system-ui,sans-serif;--bd:"Source Sans 3",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#f4eee7;--band:#ebe2d8;--card:#fffaf4;--ink:#1d1613;--muted:#6b5d52;--line:#d9ccbf;--white:#1d1613}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--bd);overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0}
+h2{font-size:clamp(30px,6vw,46px)}h3{font-size:21px}
+p{margin:0}.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.dots{background-image:radial-gradient(circle,var(--white) 1.6px,transparent 2px);background-size:18px 18px;opacity:.9}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.tabs{position:fixed;inset:auto 0 0 0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);text-decoration:none;font:600 11.5px var(--bd);padding:6px 2px;border-radius:12px;min-height:48px;justify-content:center}
+nav.tabs a svg{width:22px;height:22px}
+nav.tabs a[aria-current=page]{color:var(--ink);background:var(--card)}
+nav.tabs a[aria-current=page] svg{color:var(--red)}
+section.view{display:none}section.view.on{display:block}
+.band{padding:34px 0}
+.lead{font-size:19px;color:var(--muted);max-width:62ch;margin-top:14px}
+.kicker{color:var(--tan);font-weight:700;font-size:15px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+</style>
+
+<!-- ============ INICIO ============ -->
+<section class="view" id="inicio">
+<style>
+.hero{position:relative;overflow:hidden;background:var(--red2);color:#f6f1ea;min-height:62vh;display:flex;align-items:flex-end}
+.hero svg.art{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:90px;padding-bottom:34px;width:100%}
+.hero h1{font-size:clamp(52px,14vw,120px);font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:19px;max-width:44ch;margin-top:10px;color:#f3e3d6}
+.go{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));margin-top:22px}
+.go a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.go a b{font-family:var(--hd);font-size:20px;display:block}
+.go a span{color:var(--muted);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:20px}
+.facts div{border-left:4px solid var(--red);padding:4px 0 4px 12px}
+.facts b{font:800 30px/1 var(--hd);display:block}
+.facts span{font-size:14px;color:var(--muted)}
+</style>
+<div class="hero">
+  <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="pd" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.8" fill="#f6f1ea"/></pattern></defs>
+    <rect width="400" height="300" fill="#7d2215"/>
+    <path d="M0 210 L400 150 L400 300 L0 300Z" fill="#0f0d0c"/>
+    <path d="M250 0 L330 0 L400 70 L400 120Z" fill="url(#pd)" opacity=".75"/>
+    <g stroke="#f6f1ea" stroke-width="5" opacity=".85"><line x1="40" y1="40" x2="40" y2="150"/><line x1="56" y1="40" x2="56" y2="150"/><line x1="72" y1="40" x2="72" y2="150"/></g>
+    <path d="M290 160 L330 60 L370 160Z" fill="#0f0d0c"/>
+    <path d="M318 92 L342 92" stroke="#f6f1ea" stroke-width="6"/><path d="M312 108 L348 108" stroke="#f6f1ea" stroke-width="6"/>
+    <circle cx="200" cy="60" r="16" fill="#f6f1ea" opacity=".9"/>
+  </svg>
+  <div class="wrap">
+    <h1>Haruwen</h1>
+    <p>La tierra, los cielos y la memoria del pueblo selk'nam de Tierra del Fuego.</p>
+  </div>
+</div>
+<div class="band"><div class="wrap">
+  <p class="kicker">Qué es un haruwen</p>
+  <h2>Cada familia, su tierra</h2>
+  <p class="lead">Los selk'nam dividían la Isla Grande en territorios de caza llamados <b>haruwen</b>. Cada uno pertenecía a un linaje que se heredaba por línea paterna, y sus límites eran conocidos por todos: entrar sin permiso a un haruwen ajeno podía terminar en pelea.</p>
+  <div class="facts">
+    <div><b>35–45</b><span>haruwen en toda la isla</span></div>
+    <div><b>+9.000</b><span>años habitando la Isla Grande</span></div>
+    <div><b>1923</b><span>último Hain registrado</span></div>
+    <div><b>2023</b><span>reconocidos por ley en Chile</span></div>
+  </div>
+  <div class="go">
+    <a href="#mapa"><b>Mapa</b><span>Párik, Hérsk y los cielos</span></a>
+    <a href="#cosmos"><b>Cosmos y mitos</b><span>Temáukel, Kenos y los relatos antiguos</span></a>
+    <a href="#vida"><b>Vida cotidiana</b><span>Caza, refugio, ropa y fuego</span></a>
+    <a href="#hain"><b>Hain y cantos</b><span>La ceremonia, sus espíritus y la voz de Lola Kiepja</span></a>
+    <a href="#palabras"><b>Palabras</b><span>Tarjetas para aprender</span></a>
+    <a href="#historia"><b>Historia</b><span>De la isla al reconocimiento</span></a>
+    <a href="#inicio" onclick="setTimeout(()=>document.getElementById('srcs').scrollIntoView(),50)"><b>Fuentes</b><span>Autores y documentos usados</span></a>
+  </div>
+</div></div>
+<style>
+.books{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:18px}
+.book{display:grid;grid-template-columns:78px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cover{height:108px;border-radius:6px;background:var(--red2);position:relative;overflow:hidden;box-shadow:inset -6px 0 0 rgba(0,0,0,.25)}
+.cover::after{content:"";position:absolute;inset:auto 10px 14px 10px;height:3px;background:#f6f1ea;box-shadow:0 -8px 0 #f6f1ea}
+.cover.b2{background:#23402c}.cover.b3{background:#3b2c22}
+.book small{color:var(--tan);font-weight:700;font-size:14px}
+.book h3{font-size:19px;margin:2px 0 6px}
+.book p{font-size:15.5px}
+.book .meta{color:var(--muted);font-size:14px;margin-top:6px}
+</style>
+<div class="band" style="background:var(--band)"><div class="wrap">
+  <p class="kicker">Para leer</p>
+  <h2>Biblioteca</h2>
+  <div class="books">
+    <article class="book"><div class="cover"></div><div><small>Mitos y cuentos</small><h3>Dios en Tierra del Fuego</h3><p>Mitos y cuentos de los selk'nam reunidos por el chileno Carlos Keller Rueff.</p><p class="meta">Carlos Keller R. (1898–1974) · Zig-Zag, Santiago, 1947</p></div></article>
+    <article class="book"><div class="cover b2"></div><div><small>Etnografía</small><h3>Los indios de Tierra del Fuego</h3><p>Obra monumental del sacerdote y etnólogo Martin Gusinde, que convivió con los selk'nam y presenció el Hain de 1923. Es la referencia principal de las investigaciones posteriores.</p><p class="meta">Martin Gusinde · tomo selk'nam</p></div></article>
+    <article class="book"><div class="cover b3"></div><div><small>Ceremonia</small><h3>Hain</h3><p>El estudio de Anne Chapman sobre la ceremonia de iniciación, construido con los recuerdos de Lola Kiepja y Ángela Loij.</p><p class="meta">Anne Chapman · ed. en español Pehuén, 2019</p></div></article>
+  </div>
+  <p class="note">Para los relatos completos, busca estos libros en biblioteca o librería.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <p class="kicker">Fuentes</p>
+  <h2>De dónde sale cada dato</h2>
+  <p class="lead">Todo el contenido de Haruwen se resume de estas fuentes. Los textos están redactados para la app; los nombres, fechas y palabras vienen de ellas.</p>
+  <ul class="srcs" id="srcs"></ul>
+</div></div>
+<style>.srcs{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}.srcs li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px}.srcs a{color:var(--ink);font-weight:700}.srcs span{display:block;color:var(--muted);font-size:14px}</style>
+</section>
+
+<!-- ============ MAPA ============ -->
+<section class="view" id="mapa">
+<style>
+.mapbox{background:var(--band);border-radius:20px;padding:10px;margin-top:20px}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox text{font-family:var(--bd);font-weight:700}
+.regions{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:16px}
+.regions .card h3{display:flex;align-items:center;gap:10px}
+.sw{width:16px;height:16px;border-radius:4px;flex:none}
+.skies{margin-top:28px}
+.skies ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.skies li{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.skies li b.dir{font:800 22px var(--hd);color:var(--red);text-align:center}
+</style>
+<div class="band"><div class="wrap">
+  <p class="kicker">Mapa esquemático</p>
+  <h2>La Isla Grande</h2>
+  <p class="lead">El río Grande partía la isla en dos mundos: al norte la pampa abierta y ventosa, al sur los bosques, lagos y montañas.</p>
+  <div class="mapbox">
+    <svg viewBox="0 0 400 300" role="img" aria-label="Mapa esquemático de la Isla Grande de Tierra del Fuego con las regiones Párik al norte y Hérsk al sur">
+      <defs>
+        <pattern id="pk" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.3" fill="#c99b6b"/></pattern>
+        <clipPath id="isla"><path id="ip" d="M58 72 L120 58 L180 48 L232 38 L222 70 L212 88 L236 112 L252 140 L272 168 L298 196 L330 222 L366 236 L392 246 L360 258 L320 264 L268 270 L214 268 L166 262 L118 252 L88 232 L104 206 L78 196 L96 172 L60 150 L74 124 L44 100Z"/></clipPath>
+      </defs>
+      <rect width="400" height="300" fill="#1b2a33"/>
+      <g clip-path="url(#isla)">
+        <rect width="400" height="300" fill="#2e2620"/>
+        <path d="M0 0 H400 V146 L252 140 L200 146 L130 152 L0 160Z" fill="url(#pk)" opacity=".55"/>
+        <path d="M0 160 L130 152 L200 146 L252 140 L400 146 V300 H0Z" fill="#23402c"/>
+      </g>
+      <path d="M58 72 L120 58 L180 48 L232 38 L222 70 L212 88 L236 112 L252 140 L272 168 L298 196 L330 222 L366 236 L392 246 L360 258 L320 264 L268 270 L214 268 L166 262 L118 252 L88 232 L104 206 L78 196 L96 172 L60 150 L74 124 L44 100Z" fill="none" stroke="#f6f1ea" stroke-width="1.6"/>
+      <path d="M252 140 C220 144 200 150 176 146 C150 142 132 154 112 150" fill="none" stroke="#7fb6d6" stroke-width="3"/>
+      <ellipse cx="236" cy="236" rx="38" ry="7" fill="#7fb6d6" transform="rotate(-6 236 236)"/>
+      <text x="150" y="104" fill="#f6f1ea" font-size="17">PÁRIK</text>
+      <text x="150" y="120" fill="#c99b6b" font-size="10">pampa del norte</text>
+      <text x="150" y="206" fill="#f6f1ea" font-size="17">HÉRSK</text>
+      <text x="150" y="222" fill="#a9d1a5" font-size="10">bosques y montañas</text>
+      <text x="196" y="166" fill="#7fb6d6" font-size="9.5">río Grande</text>
+      <text x="206" y="254" fill="#7fb6d6" font-size="9.5">lago Fagnano</text>
+      <text x="250" y="22" fill="#7fb6d6" font-size="9.5">estrecho de Magallanes</text>
+      <text x="300" y="120" fill="#7fb6d6" font-size="9.5">océano Atlántico</text>
+      <text x="220" y="290" fill="#7fb6d6" font-size="9.5">canal Beagle</text>
+      <g font-size="11" fill="#f6f1ea">
+        <circle cx="372" cy="40" r="20" fill="none" stroke="#b8321f" stroke-width="2"/>
+        <text x="368" y="16">N</text><text x="368" y="72">S</text><text x="342" y="44">O</text><text x="396" y="44" text-anchor="end">E</text>
+      </g>
+    </svg>
+  </div>
+  <p class="note">Contorno simplificado para orientarse; no muestra los límites reales de cada haruwen.</p>
+
+  <div class="regions">
+    <div class="card"><h3><span class="sw" style="background:#c99b6b"></span>Párik</h3><p>Planicies y lomajes suaves con coirón y pastos. Los grupos del norte cazaban, además del guanaco, cururos y ñandúes.</p></div>
+    <div class="card"><h3><span class="sw" style="background:#23402c;border:1px solid #a9d1a5"></span>Hérsk</h3><p>Zona montañosa de bosques y lagos. Cuando comenzaron las matanzas en las llanuras, los sobrevivientes huyeron hacia esta región del sur.</p></div>
+  </div>
+
+  <div class="skies">
+    <h3>Los cielos: sho'on</h3>
+    <p class="lead">Además de los haruwen, el mundo estaba ordenado en cielos ligados a los puntos cardinales: cuatro principales y tres secundarios entre ellos. Cada haruwen pertenecía a un cielo según su ubicación, y con él heredaba antepasados míticos, animales y lugares.</p>
+    <ol>
+      <li><b class="dir">E</b><div><b>Wintek</b> — el cielo del este, el de mayor rango. Ahí residía Temáukel, origen de todo lo que existe.</div></li>
+      <li><b class="dir">O</b><div><b>Kenénik</b> — el cielo del oeste.</div></li>
+      <li><b class="dir">N·S</b><div>Los cielos del norte y del sur completan los cuatro principales.</div></li>
+      <li><b class="dir">+3</b><div>Tres cielos subordinados, ubicados entre los principales. En total, siete pilares sostenían la choza del Hain, uno por cielo.</div></li>
+    </ol>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ COSMOS ============ -->
+<section class="view" id="cosmos">
+<style>
+.beings{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin-top:20px}
+.being{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.being .top{height:96px;background:var(--red2);position:relative}
+.being .top svg{position:absolute;inset:0;width:100%;height:100%}
+.being div.b{padding:16px}
+.being small{display:block;color:var(--tan);font-weight:700;font-size:14px;margin-bottom:4px}
+.being h3{margin-bottom:8px}
+.ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:16px}
+.ages div{background:var(--band);border-radius:16px;padding:16px}
+.ages b{font:800 20px var(--hd)}
+.myths{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:16px}
+.myth{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.myth svg{display:block;width:100%;height:110px;background:#171311}
+.myth div{padding:16px}
+.myth small{color:var(--tan);font-weight:700;font-size:14px}
+.myth h3{margin:2px 0 8px}
+.myth p+p{margin-top:8px}
+</style>
+<div class="band"><div class="wrap">
+  <p class="kicker">Cosmos</p>
+  <h2>Antes de los hombres, los howenh</h2>
+  <p class="lead">En el pensamiento selk'nam, el mundo fue ordenado en un tiempo antiguo por seres fundadores, los howenh. Después se transformaron en animales, estrellas y accidentes geográficos.</p>
+  <div class="beings" id="beings"></div>
+  <h3 style="margin-top:34px">Dos tiempos</h3>
+  <div class="ages">
+    <div><b>Cuando las mujeres mandaban</b><p>El relato del origen del Hain cuenta que, en el tiempo antiguo, las mujeres dominaban a los hombres usando máscaras para hacerse pasar por espíritus.</p></div>
+    <div><b>Cuando Sol descubrió el engaño</b><p>Sol descubrió que los espíritus eran mujeres disfrazadas. Los hombres crearon entonces su propia ceremonia secreta, el Hain, y guardaron el secreto para ellos.</p></div>
+  </div>
+  <h3 style="margin-top:34px" id="mitos-t">Mitos del tiempo antiguo</h3>
+  <p class="lead">Resumen de los relatos tal como los registraron Martin Gusinde y Memoria Chilena. Existen otras versiones según el narrador.</p>
+  <div class="myths" id="myths"></div>
+</div></div>
+</section>
+
+<!-- ============ VIDA ============ -->
+<section class="view" id="vida">
+<style>
+.vhero{background:#2e2620;border-radius:22px;overflow:hidden;margin-top:18px}
+.vhero svg{display:block;width:100%;height:auto}
+.life{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));margin-top:18px}
+.life article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+.life svg{width:52px;height:52px}
+.life h3{font-size:19px;margin-bottom:6px}
+.life p{font-size:16px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:16px}
+.two div{border-radius:18px;padding:18px}
+.two h3{margin-bottom:6px}
+</style>
+<div class="band"><div class="wrap">
+  <p class="kicker">Vida cotidiana</p>
+  <h2>Siguiendo al guanaco</h2>
+  <p class="lead">Los selk'nam eran cazadores terrestres: no navegaban y se movían con frecuencia por la isla para aprovechar recursos dispersos. El guanaco era la base de su alimentación.</p>
+  <div class="vhero">
+    <svg viewBox="0 0 400 170" role="img" aria-label="Ilustración de un campamento: refugio de pieles, fuego, guanacos y perro en la pampa">
+      <rect width="400" height="170" fill="#7d2215"/>
+      <circle cx="330" cy="40" r="20" fill="#f6f1ea" opacity=".9"/>
+      <path d="M0 120 Q100 104 200 116 T400 110 V170 H0Z" fill="#2e2620"/>
+      <path d="M40 132 Q70 80 120 76 L120 132Z" fill="#c99b6b"/><path d="M60 132 Q82 96 120 92" stroke="#7d2215" stroke-width="2" fill="none"/>
+      <path d="M128 132 l8 -18 l8 18Z" fill="#f2a33a"/><path d="M132 132 l4 -10 l4 10Z" fill="#f6f1ea"/>
+      <g fill="#c99b6b"><path d="M250 112 h26 l4 -18 l6 -2 l-2 8 l-4 12 v14 h-4 v-12 h-20 v12 h-4 v-14Z"/><path d="M300 118 h22 l3 -15 l5 -2 l-2 7 l-3 10 v12 h-3 v-10 h-17 v10 h-3 v-12Z"/></g>
+      <path d="M168 128 h18 l4 -8 l4 1 l-2 7 v8 h-3 v-6 h-16 v6 h-3 v-8Z" fill="#0f0d0c"/>
+    </svg>
+  </div>
+  <div class="life" id="life"></div>
+  <div class="two">
+    <div style="background:#3a2f1f;color:#f6f1ea"><h3>Paravientos</h3><p>La vivienda más común: una estructura más o menos cónica de troncos y ramas cubierta con pieles de guanaco o de lobo marino. Las mujeres la armaban y desarmaban rápido; los campamentos duraban de días a semanas.</p></div>
+    <div style="background:#23402c;color:#f6f1ea"><h3>Kauwi</h3><p>Menos frecuente: choza cónica de troncos en zonas de bosque, de 3,5 a 4,5 metros de diámetro, para una a tres familias. Solía construirse para el Hain.</p></div>
+  </div>
+  <p class="note">Ilustraciones decorativas de la app. Datos: Museo Chileno de Arte Precolombino y Memoria Chilena.</p>
+</div></div>
+</section>
+
+<!-- ============ HAIN ============ -->
+<section class="view" id="hain">
+<style>
+.hainhero{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center}
+.hainhero svg{width:100%;height:auto;display:block;border-radius:20px;background:#0f0d0c}
+.steps{display:grid;gap:8px;margin-top:16px;counter-reset:s}
+.steps div{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.steps div::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font:800 17px/36px var(--hd);text-align:center}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 12px}
+.filter button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.filter button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.spirit{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:start}
+.spirit svg{width:62px;height:80px}
+.spirit small{color:var(--tan);font-weight:700;font-size:14px}
+.spirit h3{margin:2px 0 6px}
+</style>
+<div class="band"><div class="wrap">
+  <div class="hainhero">
+    <div>
+      <p class="kicker">La gran ceremonia</p>
+      <h2>Hain</h2>
+      <p class="lead">Ceremonia de iniciación de los jóvenes, los <b>kloketen</b>, que podía durar meses. Se hacía en una gran choza levantada en un claro, apartada del campamento. Los hombres, pintados y enmascarados, encarnaban a los espíritus frente a las mujeres y los niños.</p>
+    </div>
+    <svg viewBox="0 0 300 220" role="img" aria-label="Ilustración de la choza ceremonial con siete pilares">
+      <rect width="300" height="220" fill="#0f0d0c"/>
+      <circle cx="240" cy="44" r="18" fill="#f6f1ea" opacity=".85"/>
+      <path d="M0 180 H300 V220 H0Z" fill="#23402c"/>
+      <path d="M150 34 L74 180 H226Z" fill="#7d2215"/>
+      <g stroke="#f6f1ea" stroke-width="4" stroke-linecap="round">
+        <line x1="150" y1="34" x2="84" y2="180"/><line x1="150" y1="34" x2="106" y2="180"/><line x1="150" y1="34" x2="128" y2="180"/><line x1="150" y1="34" x2="150" y2="180"/><line x1="150" y1="34" x2="172" y2="180"/><line x1="150" y1="34" x2="194" y2="180"/><line x1="150" y1="34" x2="216" y2="180"/>
+      </g>
+      <path d="M136 180 L150 140 L164 180Z" fill="#0f0d0c"/>
+      <text x="150" y="208" text-anchor="middle" fill="#c99b6b" font-family="Source Sans 3,sans-serif" font-size="12" font-weight="700">7 pilares · 7 cielos</text>
+    </svg>
+  </div>
+  <div class="steps">
+    <div><p><b>La choza.</b> Siete pilares, uno por cada cielo. Las mujeres no podían entrar.</p></div>
+    <div><p><b>La iniciación.</b> Los kloketen enfrentaban pruebas duras y al final se les revelaba que los espíritus eran hombres. Juraban guardar el secreto.</p></div>
+    <div><p><b>El escenario.</b> Entre la choza y el campamento había un espacio donde aparecían los espíritus. Las mujeres participaban con cantos y tenían sus propias danzas.</p></div>
+    <div><p><b>Los cantos.</b> Cada aparición tenía sus cantos. Las mujeres entonaban a diario sus <b>k'meyu</b>, cantos individuales dirigidos a los espíritus.</p></div>
+  </div>
+
+  <div class="filter" role="group" aria-label="Filtrar espíritus">
+    <button data-f="todos" aria-pressed="true">Todos</button>
+    <button data-f="mayor">Principales</button>
+    <button data-f="otro">Otros</button>
+  </div>
+  <div class="grid" id="spirits"></div>
+  <p class="note">Las máscaras de las fichas son dibujos decorativos de la app, no reproducciones de las máscaras reales.</p>
+  <div id="cantos" style="margin-top:40px">
+  <style>
+  .songs{display:grid;gap:8px;margin-top:14px}
+  .song{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .song b.n{font:800 15px var(--hd);color:#fff;background:var(--red);border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+  .song small{display:block;color:var(--muted);font-size:13.5px}
+  .kinds{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:16px}
+  .kinds div{background:var(--band);border-radius:16px;padding:14px}
+  .kinds b{font:800 18px var(--hd);display:block;margin-bottom:4px}
+  .listen{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .listen a{background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 16px;min-height:44px;display:inline-flex;align-items:center}
+  .listen a.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  </style>
+  <p class="kicker">La voz de Lola Kiepja</p>
+  <h2>Los cantos</h2>
+  <p class="lead">Los selk'nam no tenían instrumentos musicales: todos sus cantos eran a capela. Anne Chapman grabó a Lola Kiepja entre 1965 y 1966, poco antes de su muerte, y tradujo los cantos al año siguiente con ayuda de Ángela Loij. Las grabaciones se editaron en discos de Folkways, con la colaboración del Musée de l'Homme de París.</p>
+  <div class="kinds">
+    <div><b>Chamánicos</b><p>Cantos de los xo'on, ligados a su poder y a su relación con los espíritus.</p></div>
+    <div><b>K'meyu</b><p>Cantos personales. Lola cantó los de su madre, su tía y otras mujeres.</p></div>
+    <div><b>Del Hain</b><p>Cantos y vocalizaciones para cada momento de la ceremonia y cada espíritu.</p></div>
+    <div><b>Lamentos</b><p>Cantos de duelo, entonados por lo general por las mujeres.</p></div>
+  </div>
+  <h3 style="margin-top:22px">Algunas grabaciones</h3>
+  <p class="note" style="margin-top:4px">Títulos según el catálogo de la Biblioteca Nacional de Chile (Memoria Chilena). La letra no se reproduce aquí: está protegida por derechos de autor.</p>
+  <div class="songs" id="songs"></div>
+  <div class="listen">
+    <a href="https://www.bibliotecanacionaldigital.gob.cl/pywb/all/20171202012049mp_/http:/www.memoriachilena.cl/602/w3-propertyvalue-157739.html" target="_blank" rel="noopener">Escuchar en Memoria Chilena</a>
+    <a class="g" href="https://www.memoriachilena.gob.cl/602/w3-article-74847.html" target="_blank" rel="noopener">Disco: 41 cantos del Hain</a>
+    <a class="g" href="https://folkways-media.si.edu/docs/folkways/artwork/FW04176.pdf" target="_blank" rel="noopener">Notas del disco (Folkways, en inglés)</a>
+  </div>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ PALABRAS ============ -->
+<section class="view" id="palabras">
+<style>
+.deck{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin-top:20px}
+.fc{border:0;padding:0;background:none;text-align:start;cursor:pointer;perspective:900px;min-height:150px}
+.fc .in{position:relative;display:block;min-height:150px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .bk{position:absolute;inset:0;border-radius:18px;padding:16px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.fc .f{background:var(--card)}
+.fc .f b{font:800 28px/1.05 var(--hd)}
+.fc .f span{color:var(--muted);font-size:14px;margin-top:8px}
+.fc .bk{background:var(--red2);color:#f6f1ea;transform:rotateY(180deg);font-size:16px}
+.fc .bk b{font-family:var(--hd);font-size:18px;margin-bottom:4px}
+.fc.known .f{border-color:var(--tan)}
+.fc.known .f::after{content:"Aprendida";position:absolute;top:12px;right:14px;font-size:12px;font-weight:700;color:var(--tan)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.bar button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.prog{flex:1 1 200px;height:10px;background:var(--band);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);width:0}
+</style>
+<div class="band"><div class="wrap">
+  <p class="kicker">Vocabulario</p>
+  <h2>Palabras de la isla</h2>
+  <p class="lead">Toca una tarjeta para darla vuelta. Mantén presionado o usa el botón para marcarla como aprendida.</p>
+  <div class="bar"><div class="prog"><i id="progbar"></i></div><span id="progtxt"></span><button id="shuffle">Mezclar</button><button id="reset">Reiniciar</button></div>
+  <div class="filter" id="cats" role="group" aria-label="Categorías" style="margin:16px 0 0"></div>
+  <div class="deck" id="deck"></div>
+  <p class="note">La lengua selk'nam no tenía escritura: cada investigador la anotó a su manera (Beauvoir, Lehmann-Nitsche, Gusinde, Chapman), así que una misma palabra aparece con varias grafías. Hoy hay un esfuerzo de las comunidades por revitalizarla. Las palabras marcadas con número de ítem vienen del vocabulario que Roberto Lehmann-Nitsche registró en 1898 y amplió en 1902, publicado por Marisa Malvestitti en la revista Magallania (2015). Las marcadas con página vienen del diccionario castellano–shelknam de José María Beauvoir y los misioneros salesianos, <i>Los Shelknam, indígenas de la Tierra del Fuego</i> (Buenos Aires, 1915).</p>
+</div></div>
+</section>
+
+<!-- ============ HISTORIA ============ -->
+<section class="view" id="historia">
+<style>
+.tl{list-style:none;padding:0;margin:22px 0 0;position:relative}
+.tl::before{content:"";position:absolute;left:58px;top:6px;bottom:6px;width:3px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:48px 1fr;gap:22px;padding:10px 0;position:relative}
+.tl li::after{content:"";position:absolute;left:53px;top:20px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--tan)}
+.tl li.dark::after{border-color:var(--red);background:var(--red)}
+.tl li.hope::after{border-color:#a9d1a5;background:#a9d1a5}
+.tl b.y{font:800 16px/1.2 var(--hd);text-align:end;padding-top:12px}
+.tl .card p{font-size:16px}
+.tl .card h3{font-size:18px;margin-bottom:4px}
+.pop{margin-top:30px}
+.pop .row{display:grid;grid-template-columns:96px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.pop .row div{height:18px;background:var(--band);border-radius:6px;overflow:hidden}
+.pop .row i{display:block;height:100%;background:var(--red)}
+.pop .row span:last-child{text-align:end;font-weight:700}
+</style>
+<div class="band"><div class="wrap">
+  <p class="kicker">Historia</p>
+  <h2>De la isla a hoy</h2>
+  <p class="lead">Miles de años de vida en la Isla Grande, unas pocas décadas de destrucción y un pueblo que hoy vuelve a nombrarse.</p>
+  <ol class="tl" id="tl"></ol>
+  <div class="pop">
+    <h3>Población estimada</h3>
+    <p class="note" style="margin-top:4px">Cifras aproximadas de distintos observadores de la época.</p>
+    <div id="popbars"></div>
+  </div>
+</div></div>
+</section>
+
+<nav class="tabs" id="tabs" aria-label="Secciones">
+  <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20 12 4l9 16Z"/></svg>Inicio</a>
+  <a href="#mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
+  <a href="#cosmos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Mitos</a>
+  <a href="#vida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-11 3 2 8 6 8 11 0 3-2 6-6 6Z"/></svg>Vida</a>
+  <a href="#hain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 21h14Z"/><path d="M9 13h6M8 17h8"/></svg>Hain</a>
+  <a href="#palabras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/></svg>Palabras</a>
+  <a href="#historia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Historia</a>
+</nav>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Cosmos ---------- */
+const BEINGS=[
+ {n:"Temáukel",t:"Ser supremo",d:"El único al que se considera propiamente un dios. Vive en el cielo del este y de él viene todo lo que existe. Se evitaba pronunciar su nombre de forma directa.",art:"sun"},
+ {n:"Kenos",t:"Primer howenh",d:"Enviado por Temáukel desde el cielo del este. Dio forma al relieve de la tierra, creó a los primeros seres humanos y les enseñó las normas sociales.",art:"lines"},
+ {n:"Sol",t:"Antepasado del Hain de los hombres",d:"Fue quien descubrió el engaño de las mujeres en el tiempo antiguo. Su figura está detrás de Sho'ort, el espíritu que dominaba el Hain.",art:"ray"},
+ {n:"Kreeh · Luna",t:"La gran mujer howenh",d:"Esposa de Sol. Fue la única mujer de los antepasados que subió al cielo sin pasar por la muerte; desde entonces Sol la persigue sin alcanzarla.",art:"moon"},
+ {n:"Howenh",t:"Antepasados míticos",d:"Seres del tiempo antiguo que luego se convirtieron en animales, estrellas y accidentes geográficos. Cada linaje estaba asociado a algunos de ellos según el cielo de su haruwen.",art:"dots"}
+];
+const ART={
+ sun:'<circle cx="200" cy="48" r="26" fill="#f6f1ea"/><g stroke="#f6f1ea" stroke-width="4"><line x1="140" y1="48" x2="160" y2="48"/><line x1="240" y1="48" x2="260" y2="48"/><line x1="200" y1="4" x2="200" y2="14"/><line x1="200" y1="82" x2="200" y2="92"/></g>',
+ lines:'<g stroke="#f6f1ea" stroke-width="5">'+[0,1,2,3,4,5,6].map(i=>`<line x1="${120+i*26}" y1="18" x2="${120+i*26}" y2="78"/>`).join("")+'</g>',
+ ray:'<path d="M200 10 L230 86 L170 86Z" fill="#0f0d0c"/><circle cx="200" cy="52" r="10" fill="#f6f1ea"/>',
+ moon:'<circle cx="200" cy="48" r="28" fill="#f6f1ea"/><circle cx="214" cy="40" r="26" fill="#7d2215"/>',
+ dots:'<rect width="400" height="96" fill="url(#pd2)"/>'
+};
+document.getElementById("beings").innerHTML=BEINGS.map(b=>`<article class="being"><div class="top"><svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="pd2" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.8" fill="#f6f1ea"/></pattern></defs>${ART[b.art]}</svg></div><div class="b"><small>${b.t}</small><h3>${b.n}</h3><p>${b.d}</p></div></article>`).join("");
+
+
+/* ---------- Mitos ---------- */
+const MY=[
+ {n:"Kenos da forma a la tierra",t:"El primer howenh",p:["Kenos llegó desde el cielo del este y caminó por una tierra que todavía era plana. A su paso comenzó a darle relieve al mundo.","Creó a los primeros seres humanos a partir de terrones de tierra que plantó en el suelo, y después les enseñó las normas sociales."],a:"hills"},
+ {n:"El sueño de la muerte",t:"Cuando la muerte no era definitiva",p:["Los primeros antepasados vivían con comida abundante para todos y la muerte no existía como hoy.","El poderoso chamán Chénuke resucitaba a los hombres después del sueño de la muerte."],a:"sleep"},
+ {n:"Kwanyip",t:"El día, la noche y la muerte",p:["Kwanyip fue otro chamán muy poderoso del tiempo antiguo.","Distribuyó el día y la noche, mató al gigante Cháskels y trajo la muerte al mundo."],a:"giant"},
+ {n:"La honda de Taiyin",t:"Cómo se separó la isla",p:["Taiyin, con su honda, separó Tierra del Fuego del continente."],a:"sling"},
+ {n:"K'aux reparte la tierra",t:"La tierra para los hombres",p:["El antepasado K'aux fue quien distribuyó la tierra entre los hombres."],a:"split"},
+ {n:"Sol persigue a Luna",t:"El final del tiempo de las mujeres",p:["En el tiempo antiguo, las mujeres dominaban a los hombres disfrazándose de espíritus. Sol descubrió el engaño, y desde entonces la ceremonia secreta quedó en manos de los hombres.","Luna, su esposa, subió al cielo. Según el relato que recogió Gusinde, Sol sigue corriendo tras ella sin poder alcanzarla."],a:"chase"}
+];
+const MA={
+ hills:'<path d="M0 110 L60 50 L110 90 L170 30 L240 100 L300 60 L400 110Z" fill="#7d2215"/><circle cx="340" cy="30" r="12" fill="#f6f1ea"/>',
+ sleep:'<path d="M0 90 H400 V110 H0Z" fill="#2e2620"/><path d="M150 88 Q200 60 250 88Z" fill="#c99b6b"/><g fill="#f6f1ea" font-family="Syne,sans-serif" font-weight="800"><text x="250" y="50" font-size="18">z</text><text x="266" y="36" font-size="14">z</text><text x="280" y="24" font-size="11">z</text></g>',
+ giant:'<rect x="250" y="10" width="40" height="90" rx="14" fill="#0f0d0c" stroke="#7d2215" stroke-width="3"/><circle cx="262" cy="34" r="4" fill="#b8321f"/><circle cx="278" cy="34" r="4" fill="#b8321f"/><path d="M110 100 L125 60 L140 100Z" fill="#f6f1ea"/><path d="M150 70 L240 40" stroke="#f6f1ea" stroke-width="3"/>',
+ sling:'<path d="M0 60 H170 L190 110 H0Z" fill="#7d2215"/><path d="M230 110 L250 60 H400 V110Z" fill="#7d2215"/><path d="M190 110 L210 60 L230 110Z" fill="#1b2a33"/><circle cx="210" cy="26" r="16" fill="none" stroke="#f6f1ea" stroke-width="3" stroke-dasharray="6 5"/>',
+ split:'<g stroke="#f6f1ea" stroke-width="2" fill="none"><path d="M60 20 H340 V100 H60Z"/><path d="M150 20 V100 M250 20 V100 M60 60 H340"/></g><g fill="#b8321f"><circle cx="105" cy="40" r="5"/><circle cx="200" cy="80" r="5"/><circle cx="295" cy="40" r="5"/></g>',
+ chase:'<circle cx="140" cy="56" r="26" fill="#f2a33a"/><circle cx="280" cy="56" r="22" fill="#f6f1ea"/><circle cx="292" cy="48" r="20" fill="#171311"/><path d="M175 56 H240" stroke="#f6f1ea" stroke-width="2" stroke-dasharray="4 6"/>'
+};
+document.getElementById("myths").innerHTML=MY.map(m=>`<article class="myth"><svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${MA[m.a]}</svg><div><small>${m.t}</small><h3>${m.n}</h3>${m.p.map(x=>`<p>${x}</p>`).join("")}</div></article>`).join("");
+
+/* ---------- Vida ---------- */
+const LF=[
+ {n:"La caza",d:"Los hombres cazaban el guanaco con arco y flechas, y también con boleadoras, usadas en la isla desde hace unos 8.000 años. Ser buen arquero daba prestigio. Hombres y mujeres pescaban y cazaban otras especies.",i:'<path d="M14 6 Q44 26 14 46" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 6 V46 M8 26 H48" stroke="currentColor" stroke-width="2.5"/><path d="M48 26 l-7 -4 v8Z" fill="currentColor"/>'},
+ {n:"El perro",d:"Su único animal doméstico, considerado indispensable para cazar guanacos y zorros.",i:'<path d="M6 34 h26 l6 -14 l6 -1 l2 6 l-6 4 v14 h-4 v-10 h-22 v10 h-4 v-12Z" fill="currentColor"/>'},
+ {n:"La comida",d:"Guanaco ante todo, además de tuco-tucos, aves (salvo las rapaces), moluscos, lobos marinos, pescado y vegetales. Cuando una ballena varaba, toda la comunidad se reunía en una larga celebración.",i:'<path d="M6 30 Q26 10 46 30 Q26 50 6 30Z" fill="currentColor"/><circle cx="36" cy="28" r="2.5" fill="var(--card)"/>'},
+ {n:"La ropa",d:"Capas de piel de guanaco, zorro o cururo, y calzado de las mismas pieles. Para las capas preferían el zorro.",i:'<path d="M26 6 L44 46 H8Z" fill="currentColor"/><path d="M20 18 h12" stroke="var(--card)" stroke-width="3"/>'},
+ {n:"El fuego",d:"Cuando Magallanes pasó en 1520, los selk'nam encendieron grandes fogatas de aviso. Por ellas los españoles llamaron a la isla Tierra del Fuego.",i:'<path d="M26 4 C40 20 40 30 36 40 C34 46 18 46 16 40 C12 30 20 24 26 4Z" fill="currentColor"/>'},
+ {n:"La pintura",d:"La pintura corporal era central en su cultura: había diseños distintos para la caza, el combate, la paz, los torneos, los duelos y otras ocasiones.",i:'<g fill="currentColor"><circle cx="14" cy="14" r="4"/><circle cx="26" cy="14" r="4"/><circle cx="38" cy="14" r="4"/></g><g stroke="currentColor" stroke-width="4"><line x1="10" y1="30" x2="42" y2="30"/><line x1="10" y1="42" x2="42" y2="42"/></g>'},
+ {n:"La familia",d:"No había gobierno formal: los adultos tenían una autoridad natural sobre los jóvenes. Cada familia extensa ocupaba su haruwen.",i:'<g fill="currentColor"><circle cx="16" cy="16" r="6"/><circle cx="36" cy="16" r="6"/><circle cx="26" cy="30" r="5"/><path d="M6 46 Q16 26 26 46Z"/><path d="M26 46 Q36 26 46 46Z"/></g>'},
+ {n:"El duelo",d:"Cuando moría un hombre, todo el campamento se cubría cara, brazos y pecho con ceniza, arcilla roja y grasa de ballena, y se cortaba el cabello en señal de duelo. El cuerpo se envolvía en pieles de guanaco y se enterraba en el bosque o entre rocas. Las mujeres cantaban lamentos.",i:'<path d="M10 40 H42" stroke="currentColor" stroke-width="4"/><path d="M16 40 V20 Q26 8 36 20 V40" fill="none" stroke="currentColor" stroke-width="3"/>'},
+ {n:"Las maneras",d:"Se valoraba el autocontrol. Los saludos eran breves y sobrios: mostrar demasiado las emociones se consideraba de mala educación.",i:'<path d="M8 26 H44" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="26" r="20" fill="none" stroke="currentColor" stroke-width="3"/>'}
+];
+document.getElementById("life").innerHTML=LF.map(x=>`<article><svg viewBox="0 0 52 52" style="color:var(--red)" aria-hidden="true">${x.i}</svg><div><h3>${x.n}</h3><p>${x.d}</p></div></article>`).join("");
+
+
+const SRC=[
+ ["Memoria Chilena (Biblioteca Nacional de Chile) — Selk'nam: ordenamiento social, antepasados míticos, espíritus, ritos, misiones, matanza","https://www.memoriachilena.gob.cl/602/w3-article-3687.html","Haruwen, cielos, mitos, Hain, ritos funerarios, misión de Dawson"],
+ ["Museo Chileno de Arte Precolombino — Selk'nam","https://chileprecolombino.cl/en/?p=260","Párik y Hérsk, economía, vivienda, vestimenta, pintura corporal"],
+ ["Martin Gusinde — El mundo espiritual de los selk'nam (en Memoria Chilena)","https://www.memoriachilena.gob.cl/temas/documento_detalle.asp?id=MC0018724","Mitología, Kloketen/Hain, Sol y Luna"],
+ ["Anne Chapman — Hain: ceremonia de iniciación de los selk'nam (Pehuén, 2019)","https://pueblosindigenas.ing.uchile.cl/wp-content/uploads/2021/10/Resena-libro-N3-Hain.pdf","Reseña de A. Monares, U. de Chile"],
+ ["Carlos Keller R. — Dios en Tierra del Fuego: mitos y cuentos de los sélcnam (Zig-Zag, 1947)","https://libcat.library.tamu.edu/Record/in00001336078/Similar","Ficha bibliográfica"],
+ ["Ley que reconoce al pueblo selk'nam (BCN)","https://www.bcn.cl/leychile/navegar?idNorma=1197052","Reconocimiento 2023, presencia de más de 9.000 años"],
+ ["Radio U. de Chile — Selk'nam reconocidos como pueblo originario (2023)","https://radio.uchile.cl/2023/10/12/selknam-son-reconocidos-como-pueblo-durante-conmemoracion-de-ley-indigena/","11° pueblo reconocido"],
+ ["M. Malvestitti — Palabras selknam: el vocabulario de Lehmann-Nitsche (Magallania, 2015)","https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0718-22442015000100005","Palabras con número de ítem en la sección Palabras"],
+ ["José María Beauvoir y misioneros salesianos — Los Shelknam, indígenas de la Tierra del Fuego: sus tradiciones, costumbres y lengua (Buenos Aires, 1915)","https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0047700.pdf","Diccionario castellano–shelknam; palabras con número de página"],
+ ["Wikipedia — Idioma selk'nam","https://es.wikipedia.org/wiki/Idioma_selk'nam","Sol, luna, día, noche, cuerpo, números"],
+ ["Hunter-Gatherer Language Database (U. de Texas)","https://huntergatherer.la.utexas.edu/languages/language/401","Xo'on, agua, diente"],
+ ["Selk'nam chants of Tierra del Fuego — grabaciones de Anne Chapman a Lola Kiepja (Folkways, 1972–1977; catálogo Memoria Chilena)","https://www.memoriachilena.gob.cl/602/w3-article-74850.html","Sección Los cantos"],
+ ["Biografías de Lola Kiepja y Ángela Loij (Wikipedia; BioBioChile)","https://www.biobiochile.cl/noticias/2015/04/26/lola-kiepja-la-ultima-selk-nam-tras-el-exterminio-de-indigenas-en-la-patagonia.shtml","Fechas y trabajo con Chapman"],
+ ["Wikipedia — Genocidio selk'nam","https://en.wikipedia.org/wiki/Selk%CA%BCnam_genocide","Población, Exposición de París 1889"]
+];
+document.getElementById("srcs").innerHTML=SRC.map(([t,u,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a><span>${esc(d)}</span></li>`).join("");
+
+/* ---------- Hain ---------- */
+const SP=[
+ {n:"Sho'ort",g:"mayor",t:"Espíritu masculino principal",d:"Asociado a Sol. Visitaba el campamento a diario para castigar a las mujeres y asustar a los niños. Como casi todos los espíritus del Hain, tenía cuatro versiones, una por cada cielo principal.",m:"stripes"},
+ {n:"Xalpen",g:"mayor",t:"Espíritu femenino del subsuelo",d:"Espíritu femenino que, según se decía, aterrorizaba a los hombres. En la ceremonia 'mataba' a los kloketen, que luego eran resucitados por Olum.",m:"dark"},
+ {n:"K'terrnen",g:"mayor",t:"Hijo de Xalpen",d:"Espíritu recién nacido. Las mujeres lo saludaban con una vocalización especial, registrada en los cantos de Lola Kiepja.",m:"small"},
+ {n:"Olum",g:"mayor",t:"El que devuelve la vida",d:"Espíritu sanador que resucitaba a los kloketen después de que Xalpen los 'mataba'.",m:"dots"},
+ {n:"Hayilan",g:"otro",t:"Sirvientes de Sho'ort",d:"Llamados los 'payasos' del Hain: servían para aliviar la tensión del público.",m:"half"},
+ {n:"Kulan",g:"otro",t:"La esposa infiel",d:"Espíritu de la esposa infiel.",m:"dots"},
+ {n:"Koshménk",g:"otro",t:"El marido engañado",d:"El marido engañado, pareja de Kulan.",m:"half"},
+ {n:"Matan",g:"otro",t:"El bailarín",d:"El espíritu bailarín.",m:"stripes"},
+ {n:"Tanu",g:"otro",t:"Hermana de Xalpen",d:"Hermana de Xalpen.",m:"dark"},
+ {n:"Hashé",g:"otro",t:"Emisario de Xalpen",d:"Llevaba los mensajes de Xalpen al campamento.",m:"small"},
+ {n:"Kulpush",g:"otro",t:"Espíritu femenino",d:"En su honor se hacían danzas durante el Hain.",m:"dots"},
+ {n:"Hóshtan",g:"otro",t:"La revancha de las mujeres",d:"En la danza en su honor, las mujeres se desquitaban simbólicamente de los hombres.",m:"half"}
+];
+const MASK={
+ stripes:'<path d="M31 4 L58 76 H4Z" fill="#0f0d0c"/><g stroke="#f6f1ea" stroke-width="4"><line x1="20" y1="50" x2="42" y2="50"/><line x1="16" y1="62" x2="46" y2="62"/><line x1="24" y1="38" x2="38" y2="38"/></g>',
+ dark:'<rect x="6" y="10" width="50" height="66" rx="20" fill="#0f0d0c"/><circle cx="22" cy="36" r="5" fill="#b8321f"/><circle cx="40" cy="36" r="5" fill="#b8321f"/>',
+ small:'<circle cx="31" cy="48" r="22" fill="#f6f1ea"/><circle cx="24" cy="46" r="3" fill="#0f0d0c"/><circle cx="38" cy="46" r="3" fill="#0f0d0c"/>',
+ dots:'<rect x="8" y="8" width="46" height="68" rx="10" fill="#b8321f"/>'+[[18,20],[31,20],[44,20],[18,34],[44,34],[18,48],[31,48],[44,48],[24,62],[38,62]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#f6f1ea"/>`).join(""),
+ half:'<rect x="8" y="8" width="46" height="68" rx="10" fill="#f6f1ea"/><path d="M31 8 H44 a10 10 0 0 1 10 10 V66 a10 10 0 0 1 -10 10 H31Z" fill="#b8321f"/><circle cx="21" cy="34" r="4" fill="#0f0d0c"/><circle cx="41" cy="34" r="4" fill="#0f0d0c"/>'
+};
+const spEl=document.getElementById("spirits");
+const drawSP=f=>{spEl.innerHTML=SP.filter(s=>f==="todos"||s.g===f).map(s=>`<article class="spirit"><svg viewBox="0 0 62 80" aria-hidden="true">${MASK[s.m]}</svg><div><small>${s.t}</small><h3>${s.n}</h3><p>${s.d}</p></div></article>`).join("");};
+drawSP("todos");
+document.querySelector(".filter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll(".filter button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawSP(b.dataset.f);});
+
+
+const SONGS=[
+ ["1–2","Háichula y Yóroheu","Cantos del amanecer"],
+ ["3","Hoshósheriko","Recitado por las mujeres durante la preparación de los kloketen"],
+ ["6","Hó kreek","Nombre de Sho'ort, cantado por las mujeres"],
+ ["9","Hoshr k'lich choucha","Canto femenino para apaciguar a Xalpen"],
+ ["17","Hush lísh héwan","Vocalización de los hombres durante el baile en honor a Tanu"],
+ ["21–22","Prueba de la flecha","Canto chamánico y canto recitado durante la prueba"],
+ ["22","Haín koijn hársho","Lamento femenino por la muerte ritual de los kloketen a manos de Xalpen"],
+ ["23","Resurrección","Aplausos y chasquidos de los hombres que anuncian que Olum revivió a los kloketen"],
+ ["24","Hék ká rak?","Vocalización de las mujeres para saludar al recién nacido K'terrnen"],
+ ["27","K'meyu de Ejich","Canto de la madre de Lola Kiepja"],
+ ["29","K'meyu de Yoter","Canto de la tía de Lola Kiepja"],
+ ["33–35","Lamento y cantos chamánicos",""],
+ ["40","K'meyu de Halkan",""],
+ ["45","Canción de cuna",""]
+];
+document.getElementById("songs").innerHTML=SONGS.map(([n,t,d])=>`<div class="song"><b class="n">${n}</b><div><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:""}</div></div>`).join("");
+
+/* ---------- Palabras ---------- */
+const W=[
+ {w:"haruwen",c:"Territorio",d:"Tierra de caza de un linaje. Se suele traducir como «nuestra tierra»."},
+ {w:"Kárwkènká",c:"Territorio",d:"Nombre de la Isla Grande de Tierra del Fuego. También se escribe Karukinka."},
+ {w:"Párik",c:"Territorio",d:"La pampa abierta al norte del río Grande."},
+ {w:"Hérsk",c:"Territorio",d:"La región de bosques y montañas al sur del río Grande."},
+ {w:"selk'nam",c:"Personas",d:"El nombre con que se llamaban a sí mismos. «Ona» viene de la lengua yagán."},
+ {w:"ch'óon",c:"Personas",d:"Hombre, persona. Beauvoir anotó Chon (1915, p. 147). De esta palabra viene el nombre de la familia de lenguas chon."},
+ {w:"na'",c:"Personas",d:"Mujer."},
+ {w:"xo'on",c:"Personas",d:"Chamán."},
+ {w:"kloketen",c:"Ceremonia",d:"Joven que se inicia en el Hain."},
+ {w:"Hain",c:"Ceremonia",d:"La gran ceremonia de iniciación; también el nombre de su choza."},
+ {w:"k'meyu",c:"Ceremonia",d:"Canto individual que las mujeres dedicaban a los espíritus."},
+ {w:"tari",c:"Ceremonia",d:"Diseños de pintura corporal heredados en la familia."},
+ {w:"sho'on",c:"Cosmos",d:"Cielo. El mundo se ordenaba en cuatro cielos principales y tres secundarios."},
+ {w:"Wintek",c:"Cosmos",d:"El cielo del este, el más importante; morada de Temáukel."},
+ {w:"Kenénik",c:"Cosmos",d:"El cielo del oeste."},
+ {w:"howenh",c:"Cosmos",d:"Antepasados míticos que se transformaron en elementos del paisaje."},
+ {w:"Temáukel",c:"Cosmos",d:"Ser supremo, origen de todo lo que existe."},
+ {w:"Kenos",c:"Cosmos",d:"El primer howenh, que dio forma a la tierra y creó a la gente."},
+ {w:"kren",c:"Naturaleza",d:"Sol. Lehmann-Nitsche anotó krénk (ítem 47)."},
+ {w:"kre'",c:"Naturaleza",d:"Luna. En los relatos aparece también como Kreeh; Lehmann-Nitsche anotó k'reéje (ítem 48)."},
+ {w:"kerren",c:"Naturaleza",d:"Día. En el registro de Lehmann-Nitsche aparece jórrje (ítem 55)."},
+ {w:"qawq'n",c:"Naturaleza",d:"Noche."},
+ {w:"čòhwn",c:"Naturaleza",d:"Agua. Lehmann-Nitsche anotó t'schóoén (ítem 104); Beauvoir, Chown (1915, p. 121)."},
+ {w:"yéeprr",c:"Caza",d:"Carne. Como el guanaco era la base de todo, la misma palabra servía para «comida» y «carne de guanaco»."},
+ {w:"ha",c:"Caza",d:"Arco, el arma principal de caza. Lehmann-Nitsche anotó ȟá-a (ítem 301)."},
+ {w:"yah",c:"Caza",d:"Flechas. Lehmann-Nitsche anotó j̄áhn para el astil de la flecha (ítem 303)."},
+ {w:"óotrr",c:"Cuerpo",d:"Ojo. Lehmann-Nitsche anotó ṓōtr (ítem 212); Beauvoir, Otrr (1915, p. 157)."},
+ {w:"ahaleta",c:"Cuerpo",d:"Cabeza. Beauvoir anotó Aháletá (1915, p. 128)."},
+ {w:"chan",c:"Cuerpo",d:"Lengua (la del cuerpo)."},
+ {w:"chen",c:"Cuerpo",d:"Mano. Beauvoir anotó Chen (1915, p. 152)."},
+ {w:"hor",c:"Cuerpo",d:"Diente. Lehmann-Nitsche anotó o'uchkél para «dientes» (ítem 221)."},
+ {w:"wáarr",c:"Cuerpo",d:"Sangre."},
+ {w:"sóos",c:"Números",d:"Uno. Lehmann-Nitsche anotó sṓs (ítem 21)."},
+ {w:"sóoke",c:"Números",d:"Dos. Lehmann-Nitsche anotó sṓki (ítem 22)."},
+ {w:"sawken",c:"Números",d:"Tres. Lehmann-Nitsche anotó s'áuken (ítem 23)."},
+ {w:"ya",c:"Personas",d:"Yo.",src:"Lehmann-Nitsche, ítem 1"},
+ {w:"ma",c:"Personas",d:"Tú.",src:"Lehmann-Nitsche, ítem 2"},
+ {w:"t-ḗlken",c:"Personas",d:"Niño. Beauvoir anotó Telk'n (1915, p. 155).",src:"Lehmann-Nitsche, ítem 191"},
+ {w:"l̄ál",c:"Personas",d:"Hijo varón.",src:"Lehmann-Nitsche, ítem 192"},
+ {w:"k'áin",c:"Personas",d:"Padre. Beauvoir anotó Ain, Kain (1915, p. 159).",src:"Lehmann-Nitsche, ítem 188"},
+ {w:"ȳám",c:"Personas",d:"Madre. Beauvoir anotó Mam, Yam (1915, p. 152).",src:"Lehmann-Nitsche, ítem 190"},
+ {w:"jṓpen",c:"Personas",d:"Amigo. Beauvoir anotó Yoppen, entre otras formas (1915, p. 123).",src:"Lehmann-Nitsche, ítem 207"},
+ {w:"kísmarén",c:"Números",d:"Cinco.",src:"Lehmann-Nitsche, ítem 25"},
+ {w:"t'ḗlla",c:"Naturaleza",d:"Estrella.",src:"Lehmann-Nitsche, ítem 49"},
+ {w:"hṓrrér",c:"Naturaleza",d:"Tierra.",src:"Lehmann-Nitsche, ítem 78"},
+ {w:"h̄árroén",c:"Naturaleza",d:"Campo.",src:"Lehmann-Nitsche, ítem 80"},
+ {w:"hḗrrtschiske",c:"Naturaleza",d:"Bosque.",src:"Lehmann-Nitsche, ítem 87"},
+ {w:"jáuken",c:"Naturaleza",d:"Fuego.",src:"Lehmann-Nitsche, ítem 100"},
+ {w:"tschēle",c:"Naturaleza",d:"Ceniza.",src:"Lehmann-Nitsche, ítem 103"},
+ {w:"tsch̄áloe",c:"Naturaleza",d:"Lluvia.",src:"Lehmann-Nitsche, ítem 76"},
+ {w:"ŭíntsch",c:"Naturaleza",d:"Leña.",src:"Lehmann-Nitsche, ítem 112"},
+ {w:"tschḗn",c:"Naturaleza",d:"Camino. La misma forma aparece anotada para «mano» (ítem 241).",src:"Lehmann-Nitsche, ítem 83"},
+ {w:"ŭéschník",c:"Animales",d:"Perro. Beauvoir anotó Wuisn, Vuisnokrr (1915, p. 160).",src:"Lehmann-Nitsche, ítem 145"},
+ {w:"tschatschirrh",c:"Animales",d:"Pájaro. Beauvoir anotó Chachen (1915, p. 159).",src:"Lehmann-Nitsche, ítem 149"},
+ {w:"'ol",c:"Animales",d:"Huevo. Beauvoir anotó Hél, heil (1915, p. 147).",src:"Lehmann-Nitsche, ítem 152"},
+ {w:"t'ā́pel",c:"Animales",d:"Pez.",src:"Lehmann-Nitsche, ítem 163"},
+ {w:"ssíntsch",c:"Animales",d:"Rata.",src:"Lehmann-Nitsche, ítem 147"},
+ {w:"apḗ",c:"Animales",d:"Piojo.",src:"Lehmann-Nitsche, ítem 173"},
+ {w:"k'áschken",c:"Cuerpo",d:"Boca.",src:"Lehmann-Nitsche, ítem 215"},
+ {w:"ōṓl",c:"Cuerpo",d:"Nariz. Beauvoir anotó Oul, Ol (1915, p. 155).",src:"Lehmann-Nitsche, ítem 223"},
+ {w:"t'ḗhr",c:"Cuerpo",d:"Dedo.",src:"Lehmann-Nitsche, ítem 243"},
+ {w:"alién",c:"Cuerpo",d:"Pie.",src:"Lehmann-Nitsche, ítem 247"},
+ {w:"ḗhl",c:"Caza",d:"Aljaba (donde se llevan las flechas).",src:"Lehmann-Nitsche, ítem 304"},
+ {w:"etetḗi",c:"Ceremonia",d:"Tatuar; anotado como la marca hecha en los antebrazos.",src:"Lehmann-Nitsche, ítem 772"}
+,
+ {w:"Hoohi",c:"Personas",d:"Abuelo.",src:"Beauvoir, Los Shelknam (1915), p. 120"},
+ {w:"Yacher, Tacher",c:"Personas",d:"Hermano.",src:"Beauvoir, Los Shelknam (1915), p. 146"},
+ {w:"Keysh",c:"Personas",d:"Marido.",src:"Beauvoir, Los Shelknam (1915), p. 153"},
+ {w:"Joon",c:"Personas",d:"Brujo (así lo anotó Beauvoir; corresponde al chamán, xo'on).",src:"Beauvoir, Los Shelknam (1915), p. 128"},
+ {w:"Yowen",c:"Animales",d:"Guanaco.",src:"Beauvoir, Los Shelknam (1915), p. 145"},
+ {w:"Karmny",c:"Animales",d:"Guanaco chico.",src:"Beauvoir, Los Shelknam (1915), p. 145"},
+ {w:"Uuash",c:"Animales",d:"Zorro.",src:"Beauvoir, Los Shelknam (1915), p. 173"},
+ {w:"Hochin",c:"Animales",d:"Ballena.",src:"Beauvoir, Los Shelknam (1915), p. 126"},
+ {w:"Yotkenkash",c:"Animales",d:"Lobo marino.",src:"Beauvoir, Los Shelknam (1915), p. 150"},
+ {w:"Apén",c:"Animales",d:"Cururo (roedor). También anotó Kor ün.",src:"Beauvoir, Los Shelknam (1915), p. 135"},
+ {w:"Okrichen",c:"Animales",d:"Lechuza nocturna. También anotó Tewte.",src:"Beauvoir, Los Shelknam (1915), p. 150"},
+ {w:"Kren",c:"Naturaleza",d:"Sol, el astro del día.",src:"Beauvoir, Los Shelknam (1915), p. 167"},
+ {w:"Tel",c:"Naturaleza",d:"Estrella.",src:"Beauvoir, Los Shelknam (1915), p. 141"},
+ {w:"Tel-hüm",c:"Naturaleza",d:"Estrella polar.",src:"Beauvoir, Los Shelknam (1915), p. 141"},
+ {w:"Chalp",c:"Naturaleza",d:"Arco iris.",src:"Beauvoir, Los Shelknam (1915), p. 124"},
+ {w:"Shenü, Shenrr",c:"Naturaleza",d:"Viento.",src:"Beauvoir, Los Shelknam (1915), p. 172"},
+ {w:"Josh",c:"Naturaleza",d:"Nieve; también hielo (p. 146).",src:"Beauvoir, Los Shelknam (1915), p. 155"},
+ {w:"Chalün, Hourr",c:"Naturaleza",d:"Lluvia.",src:"Beauvoir, Los Shelknam (1915), p. 151"},
+ {w:"Shikén",c:"Naturaleza",d:"Río.",src:"Beauvoir, Los Shelknam (1915), p. 165"},
+ {w:"Orr, Jorr, Chavrken",c:"Naturaleza",d:"Río grande.",src:"Beauvoir, Los Shelknam (1915), p. 165"},
+ {w:"Yar",c:"Naturaleza",d:"Piedra.",src:"Beauvoir, Los Shelknam (1915), p. 161"},
+ {w:"Pan, o Thol",c:"Naturaleza",d:"Arena.",src:"Beauvoir, Los Shelknam (1915), p. 124"},
+ {w:"Harnechon",c:"Naturaleza",d:"Árbol.",src:"Beauvoir, Los Shelknam (1915), p. 124"},
+ {w:"Wansh, o Eriskn",c:"Naturaleza",d:"Bosque.",src:"Beauvoir, Los Shelknam (1915), p. 127"},
+ {w:"Shion-halpi",c:"Naturaleza",d:"Cielo sereno.",src:"Beauvoir, Los Shelknam (1915), p. 131"},
+ {w:"Janjewich",c:"Naturaleza",d:"Noche linda.",src:"Beauvoir, Los Shelknam (1915), p. 156"},
+ {w:"Holpen",c:"Tiempo",d:"Verano.",src:"Beauvoir, Los Shelknam (1915), p. 172"},
+ {w:"Krencheyaik",c:"Tiempo",d:"Invierno. Beauvoir explica: «porque más pronto baja el sol».",src:"Beauvoir, Los Shelknam (1915), p. 149"},
+ {w:"Auken, Norrauk, Makon",c:"Tiempo",d:"Mañana.",src:"Beauvoir, Los Shelknam (1915), p. 152"},
+ {w:"Kau",c:"Vida",d:"Casa.",src:"Beauvoir, Los Shelknam (1915), p. 130"},
+ {w:"Tohol sour",c:"Vida",d:"Capa de guanaco.",src:"Beauvoir, Los Shelknam (1915), p. 130"},
+ {w:"Wüashsour",c:"Vida",d:"Capa de zorro.",src:"Beauvoir, Los Shelknam (1915), p. 130"},
+ {w:"Hothl",c:"Vida",d:"Cuero.",src:"Beauvoir, Los Shelknam (1915), p. 135"},
+ {w:"Hol, Kol",c:"Vida",d:"Grasa.",src:"Beauvoir, Los Shelknam (1915), p. 145"},
+ {w:"Jauje",c:"Vida",d:"Fuego (y leña).",src:"Beauvoir, Los Shelknam (1915), p. 143"},
+ {w:"Vahj, o Vuashk",c:"Vida",d:"Camino.",src:"Beauvoir, Los Shelknam (1915), p. 129"},
+ {w:"El, yan, yau",c:"Caza",d:"Flecha.",src:"Beauvoir, Los Shelknam (1915), p. 143"},
+ {w:"Yaar",c:"Caza",d:"Flecha de piedra.",src:"Beauvoir, Los Shelknam (1915), p. 143"},
+ {w:"Tol",c:"Cuerpo",d:"Corazón.",src:"Beauvoir, Los Shelknam (1915), p. 134"},
+ {w:"Ahál",c:"Cuerpo",d:"Pelo, cabello.",src:"Beauvoir, Los Shelknam (1915), p. 160"},
+ {w:"Kashken",c:"Cuerpo",d:"Boca.",src:"Beauvoir, Los Shelknam (1915), p. 127"},
+ {w:"Karten",c:"Acciones",d:"Comer.",src:"Beauvoir, Los Shelknam (1915), p. 132"},
+ {w:"Chownchet",c:"Acciones",d:"Beber agua. Para «beber» también anotó Chetén o Chowten.",src:"Beauvoir, Los Shelknam (1915), p. 121"},
+ {w:"Mysten",c:"Acciones",d:"Dormir.",src:"Beauvoir, Los Shelknam (1915), p. 137"},
+ {w:"Yewrr, Kashchen",c:"Acciones",d:"Cantar.",src:"Beauvoir, Los Shelknam (1915), p. 130"},
+ {w:"Vuatente",c:"Acciones",d:"Pintar.",src:"Beauvoir, Los Shelknam (1915), p. 161"},
+ {w:"Hoken, Warren",c:"Acciones",d:"Correr.",src:"Beauvoir, Los Shelknam (1915), p. 134"},
+ {w:"Kon, Ton, Tokoy",c:"Cualidades",d:"Grande.",src:"Beauvoir, Los Shelknam (1915), p. 145"},
+ {w:"Keshé",c:"Cualidades",d:"Bueno.",src:"Beauvoir, Los Shelknam (1915), p. 128"},
+ {w:"Ip, Ipen, Yepin",c:"Cualidades",d:"Malo.",src:"Beauvoir, Los Shelknam (1915), p. 152"},
+ {w:"Xol",c:"Cualidades",d:"Blanco (color).",src:"Beauvoir, Los Shelknam (1915), p. 127"},
+ {w:"Párn",c:"Cualidades",d:"Negro.",src:"Beauvoir, Los Shelknam (1915), p. 155"},
+ {w:"Oont",c:"Cualidades",d:"Rojo, colorado.",src:"Beauvoir, Los Shelknam (1915), p. 165"},
+ {w:"Karray",c:"Cualidades",d:"Hambre.",src:"Beauvoir, Los Shelknam (1915), p. 146"}
+];
+const CATS=["Todas",...new Set(W.map(x=>x.c))];let cat="Todas";
+const KEY="haruwen-known-v1";let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem(KEY))||[])}catch(e){}
+const saveK=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+let order=W.map((_,i)=>i);
+const catEl=document.getElementById("cats");
+const drawCats=()=>{catEl.innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");};drawCats();
+catEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;drawCats();drawDeck();});
+const deck=document.getElementById("deck");
+const drawDeck=()=>{deck.innerHTML=order.filter(i=>cat==="Todas"||W[i].c===cat).map(i=>{const x=W[i];return`<button class="fc${known.has(x.w)?" known":""}" data-w="${esc(x.w)}" aria-label="${esc(x.w)}"><span class="in"><span class="f"><b>${esc(x.w)}</b><span>${x.c} · toca para ver</span></span><span class="bk"><b>${esc(x.w)}</b>${x.d}${x.src?`<span style="font-size:12.5px;opacity:.85;margin-top:6px">${x.src}</span>`:""}<span style="margin-top:10px;font-size:13px;opacity:.85">${known.has(x.w)?"✓ Aprendida · mantén para desmarcar":"Mantén presionado para marcar aprendida"}</span></span></span></button>`}).join("");
+  const p=Math.round(known.size/W.length*100);document.getElementById("progbar").style.width=p+"%";document.getElementById("progtxt").textContent=`${known.size} de ${W.length} aprendidas`;};
+drawDeck();
+let hold=null,held=false;
+deck.addEventListener("pointerdown",e=>{const c=e.target.closest(".fc");if(!c)return;held=false;hold=setTimeout(()=>{held=true;const w=c.dataset.w;known.has(w)?known.delete(w):known.add(w);saveK();drawDeck();},550);});
+["pointerup","pointerleave","pointercancel"].forEach(t=>deck.addEventListener(t,()=>clearTimeout(hold)));
+deck.addEventListener("click",e=>{const c=e.target.closest(".fc");if(!c||held)return;c.classList.toggle("flip");});
+deck.addEventListener("contextmenu",e=>e.preventDefault());
+document.getElementById("shuffle").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}drawDeck();};
+document.getElementById("reset").onclick=()=>{known.clear();saveK();order=W.map((_,i)=>i);drawDeck();};
+
+/* ---------- Historia ---------- */
+const TL=[
+ {y:"+9.000 años",t:"La isla habitada",d:"Cazadores-recolectores habitan la Isla Grande y viven de la caza del guanaco, con el perro como único animal doméstico.",k:""},
+ {y:"1599",t:"Primer choque registrado",d:"La flota holandesa de Olivier van Noort se enfrenta a un grupo selk'nam en el estrecho de Magallanes; mueren unos cuarenta selk'nam.",k:"dark"},
+ {y:"1880s",t:"Fiebre del oro y estancias",d:"El descubrimiento de oro y la llegada de grandes estancias ovejeras desatan la persecución. Bandas armadas, entre ellas las de Julius Popper, masacran a la población. Algunas compañías llegaron a pagar una libra esterlina por cada selk'nam muerto.",k:"dark"},
+ {y:"1889",t:"Exhibidos en París",d:"Dos familias selk'nam son llevadas a Europa y exhibidas durante la Exposición Universal.",k:"dark"},
+ {y:"1890–1911/12",t:"Misión de isla Dawson",d:"Por presión de las compañías ganaderas, la isla Dawson se entrega a los salesianos, que concentran ahí a los selk'nam trasladados. La pérdida de libertad y el cambio forzado de vida los diezman; la misión cierra dejando un cementerio.",k:"dark"},
+ {y:"1919–1923",t:"Martin Gusinde",d:"El sacerdote y etnólogo convive con los selk'nam, registra su lengua y creencias, y fotografía el que sería el último Hain, en 1923.",k:""},
+ {y:"1964",t:"Anne Chapman",d:"La antropóloga llega a Tierra del Fuego y comienza a grabar los cantos y relatos de Lola Kiepja.",k:""},
+ {y:"1966",t:"Muere Lola Kiepja",d:"Chamán y cantora, fue la última persona que vivió de joven la vida tradicional selk'nam. Murió el 9 de octubre en Río Grande.",k:""},
+ {y:"1974",t:"Muere Ángela Loij",d:"Considerada por décadas «la última selk'nam». Ayudó a Chapman a traducir los cantos de Lola Kiepja.",k:""},
+ {y:"2023",t:"Reconocimiento en Chile",d:"El Congreso aprueba incluir al pueblo selk'nam en la Ley Indígena. En octubre se suma oficialmente como el 11° pueblo indígena reconocido por el Estado. Sus descendientes y comunidades siguen vivos.",k:"hope"}
+];
+document.getElementById("tl").innerHTML=TL.map(e=>`<li class="${e.k}"><b class="y">${e.y}</b><div class="card"><h3>${e.t}</h3><p>${e.d}</p></div></li>`).join("");
+const POP=[["1880s",4000,"~4.000"],["1896",3000,"~3.000"],["c. 1900",500,"~500"],["1919",279,"279"],["1930",100,"~100"]];
+document.getElementById("popbars").innerHTML=POP.map(([y,v,l])=>`<div class="row"><span>${y}</span><div><i style="width:${v/4000*100}%"></i></div><span>${l}</span></div>`).join("");
+
+/* ---------- Navegación ---------- */
+const VIEWS=["inicio","mapa","cosmos","vida","hain","palabras","historia"];
+const show=()=>{const h=(location.hash||"").slice(1);const v=VIEWS.includes(h)?h:"inicio";
+  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id===v));
+  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  window.scrollTo(0,0);};
+addEventListener("hashchange",show);show();
+}
+</script>
+<script>
+{const APP=!!window.AndroidBridge;
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||!APP)return;const h=a.getAttribute("href");if(/^https?:/.test(h)){e.preventDefault();e.stopPropagation();AndroidBridge.openUrl(h);}},true);
+window.appBack=()=>{const h=(location.hash||"").slice(1);if(h&&h!=="inicio"){location.hash="#inicio";return true;}return false;};}
+</script>
+</body>
+</html>
