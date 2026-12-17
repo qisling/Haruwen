@@ -67,8 +67,16 @@ public class MainActivity extends Activity {
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState);
         } else {
-            web.loadUrl(START);
+            String hash = getIntent() != null ? getIntent().getStringExtra("hash") : null;
+            web.loadUrl(hash != null ? START + "#" + hash : START);
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String hash = intent.getStringExtra("hash");
+        if (hash != null) web.evaluateJavascript("location.hash='#" + hash + "'", null);
     }
 
     @Override
